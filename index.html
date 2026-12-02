@@ -13,7 +13,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--dark);color:#fff;font-family:Arial,sans-serif}
 header{text-align:center;padding:25px 15px 28px;background:linear-gradient(140deg,#510b0b,#100909 65%,#351010);border-bottom:2px solid var(--gold)}
 .brand-logo{display:block;width:min(230px,70vw);max-height:150px;object-fit:contain;margin:0 auto 10px}
-.logo-text{color:var(--gold);font: bold clamp(29px,8vw,43px) Georgia,serif;text-shadow:2px 3px 5px #000;line-height:1.05}
+.logo-text{color:var(--gold);font:bold clamp(29px,8vw,43px) Georgia,serif;text-shadow:2px 3px 5px #000;line-height:1.05}
 header p{color:#eee;margin:10px 0}
 .info{font-size:13px;color:#e9dba8;margin-top:9px}
 .info a{color:var(--gold)}
@@ -74,7 +74,7 @@ footer{text-align:center;color:#a99b8b;padding:30px 15px;font-size:12px}
   <label class="choice"><input type="radio" name="mode" value="domicilio" checked> Domicilio – Recibir en mi dirección</label>
   <label class="choice"><input type="radio" name="mode" value="llevar"> Para llevar – Recoger en el restaurante</label>
   <label class="choice"><input type="radio" name="mode" value="local"> Consumir en el local</label>
-  <div class="notice">Los valores adicionales indicados en las cartillas se aplican únicamente al seleccionar «Para llevar» y se muestran antes de confirmar el pedido.</div>
+  <div class="notice">Los valores adicionales se aplican tanto para «Domicilio» como para «Para llevar». No aplican para «Consumir en el local».</div>
 
   <div id="cart"></div>
 
@@ -139,8 +139,9 @@ const quantities = {};
 const money = n => "$" + n.toLocaleString("es-CO");
 const mode = () => document.querySelector('input[name="mode"]:checked').value;
 
+// Domicilio y para llevar aplican el precio adicional; consumir en el local no.
 function priceFor(p){
-  return mode()==="llevar" && p.take ? p.take : p.price;
+  return mode()!=="local" && p.take ? p.take : p.price;
 }
 function imageMarkup(p){
   if(p.img) return `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.textContent='${p.emoji||"🍽️"}'">`;
@@ -161,7 +162,7 @@ function renderMenu(){
             <h3>${p.name}</h3>
             <div class="desc">${p.desc||""}</div>
             <div class="price">${money(priceFor(p))}</div>
-            ${mode()==="llevar"&&p.take?`<div class="extra">Precio base: ${money(p.price)} · Adicional para llevar: +${money(p.take-p.price)}</div>`:""}
+            ${mode()!=="local"&&p.take?`<div class="extra">Precio base: ${money(p.price)} · Adicional: +${money(p.take-p.price)}</div>`:""}
           </div>
           <div class="controls">
             <button type="button" aria-label="Quitar ${p.name}" onclick="change('${p.id}',-1)">−</button>
@@ -213,7 +214,7 @@ function sendOrder(){
     const unit = priceFor(p);
     const subtotal = unit*quantities[p.id];
     total += subtotal;
-    const surcharge = mode()==="llevar"&&p.take ? ` (incluye adicional para llevar de ${money(p.take-p.price)} por unidad)` : "";
+    const surcharge = mode()!=="local"&&p.take ? ` (incluye adicional de ${money(p.take-p.price)} por unidad)` : "";
     return `• ${p.name} x ${quantities[p.id]} = ${money(subtotal)}${surcharge}`;
   });
   const labels = {domicilio:"DOMICILIO – RECIBIR EN DIRECCIÓN",llevar:"PARA LLEVAR – RECOGER EN RESTAURANTE",local:"CONSUMIR EN EL LOCAL"};
