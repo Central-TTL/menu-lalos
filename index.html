@@ -6,55 +6,217 @@
 <meta name="theme-color" content="#160909">
 <meta name="description" content="Menú digital de Lalo's Kebbab Palace">
 <title>Lalo's Kebbab Palace</title>
+
 <style>
-:root{--gold:#e2c15e;--red:#9e1717;--dark:#100909;--card:#261818;--muted:#c9bdb4;--green:#168b49}
+:root{
+  --gold:#e2c15e;
+  --dark:#100909;
+  --card:#261818;
+  --muted:#c9bdb4;
+  --green:#168b49;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--dark);color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 15px 28px;background:linear-gradient(140deg,#510b0b,#100909 65%,#351010);border-bottom:2px solid var(--gold)}
-.brand-logo{display:block;width:min(230px,70vw);max-height:150px;object-fit:contain;margin:0 auto 10px}
-.logo-text{color:var(--gold);font:bold clamp(29px,8vw,43px) Georgia,serif;text-shadow:2px 3px 5px #000;line-height:1.05}
+body{
+  margin:0;
+  background:var(--dark);
+  color:#fff;
+  font-family:Arial,sans-serif
+}
+header{
+  text-align:center;
+  padding:25px 15px 28px;
+  background:linear-gradient(140deg,#510b0b,#100909 65%,#351010);
+  border-bottom:2px solid var(--gold)
+}
+.brand-logo{
+  display:block;
+  width:min(230px,70vw);
+  max-height:170px;
+  object-fit:contain;
+  margin:0 auto 10px
+}
+.logo-text{
+  color:var(--gold);
+  font:bold clamp(29px,8vw,43px) Georgia,serif;
+  text-shadow:2px 3px 5px #000;
+  line-height:1.05
+}
 header p{color:#eee;margin:10px 0}
 .info{font-size:13px;color:#e9dba8;margin-top:9px}
 .info a{color:var(--gold)}
-nav{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;gap:9px;padding:12px;background:#1c1010;border-bottom:1px solid #493434}
-nav a{color:var(--gold);text-decoration:none;white-space:nowrap;font-size:13px;border:1px solid #80652d;border-radius:20px;padding:9px 13px}
+nav{
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  overflow-x:auto;
+  gap:9px;
+  padding:12px;
+  background:#1c1010;
+  border-bottom:1px solid #493434
+}
+nav a{
+  color:var(--gold);
+  text-decoration:none;
+  white-space:nowrap;
+  font-size:13px;
+  border:1px solid #80652d;
+  border-radius:20px;
+  padding:9px 13px
+}
 main{max-width:900px;margin:auto;padding:15px}
-h2{color:var(--gold);font-family:Georgia,serif;border-bottom:1px solid #755329;padding-bottom:10px;margin:30px 0 14px}
-.product{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid #493333;border-radius:13px;padding:13px;margin:12px 0}
-.foodpic{width:88px;height:88px;flex-shrink:0;border-radius:10px;background:#120b0b;border:1px solid #6d512b;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:29px}
-.foodpic img{width:100%;height:100%;object-fit:cover}
+h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  border-bottom:1px solid #755329;
+  padding-bottom:10px;
+  margin:30px 0 14px
+}
+.product{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid #493333;
+  border-radius:13px;
+  padding:13px;
+  margin:12px 0
+}
+.foodpic{
+  width:100px;
+  height:100px;
+  flex-shrink:0;
+  border-radius:10px;
+  background:#120b0b;
+  border:1px solid #6d512b;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-size:29px
+}
+.foodpic img{
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
 .details{flex:1;min-width:0}
 .details h3{font-size:16px;margin:0 0 6px}
 .desc{font-size:12px;color:var(--muted);line-height:1.4}
-.price{color:var(--gold);font-weight:bold;font-size:19px;margin-top:7px}
-.extra{font-size:12px;color:#72d895;margin-top:5px;line-height:1.35}
+.price{
+  color:var(--gold);
+  font-weight:bold;
+  font-size:19px;
+  margin-top:7px
+}
+.extra{
+  font-size:12px;
+  color:#72d895;
+  margin-top:5px;
+  line-height:1.35
+}
 .controls{display:flex;align-items:center;gap:8px}
-.controls button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:#160909;color:var(--gold);font-size:21px;line-height:1}
+.controls button{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:#160909;
+  color:var(--gold);
+  font-size:21px;
+  line-height:1
+}
 .qty{min-width:18px;text-align:center;font-weight:bold}
-.summary{background:#251717;border:1px solid #8c6b30;border-radius:15px;padding:17px;margin-top:25px}
+.summary{
+  background:#251717;
+  border:1px solid #8c6b30;
+  border-radius:15px;
+  padding:17px;
+  margin-top:25px
+}
 .summary h2{margin-top:0}
-.line{display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:14px}
+.line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0;
+  font-size:14px
+}
 .total{font-size:24px;color:var(--gold);font-weight:bold}
 label{display:block;margin:15px 0 7px;font-size:14px}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #765b38;background:#130d0d;color:white;font-size:15px}
+input,textarea,select{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #765b38;
+  background:#130d0d;
+  color:white;
+  font-size:15px
+}
 textarea{min-height:75px;resize:vertical}
-.choice{display:flex;gap:9px;align-items:center;background:#261818;padding:12px;border-radius:9px;margin:8px 0;font-size:14px}
+.choice{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  background:#261818;
+  padding:12px;
+  border-radius:9px;
+  margin:8px 0;
+  font-size:14px
+}
 .choice input{width:auto;accent-color:var(--gold)}
-.send{width:100%;padding:16px;border:0;border-radius:12px;background:var(--green);color:white;font-weight:bold;font-size:16px;margin-top:15px}
+.send{
+  width:100%;
+  padding:16px;
+  border:0;
+  border-radius:12px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  margin-top:15px
+}
 .send:disabled{opacity:.45}
-.notice{font-size:12px;color:#e9dba8;line-height:1.5;margin-top:10px}
-footer{text-align:center;color:#a99b8b;padding:30px 15px;font-size:12px}
-@media(max-width:520px){.product{gap:9px;padding:10px}.foodpic{width:70px;height:70px}.controls{gap:5px}.controls button{width:30px;height:30px}.details h3{font-size:14px}.price{font-size:17px}}
+.notice{
+  font-size:12px;
+  color:#e9dba8;
+  line-height:1.5;
+  margin-top:10px
+}
+footer{
+  text-align:center;
+  color:#a99b8b;
+  padding:30px 15px;
+  font-size:12px
+}
+@media(max-width:520px){
+  .product{gap:9px;padding:10px}
+  .foodpic{width:76px;height:76px}
+  .controls{gap:5px}
+  .controls button{width:30px;height:30px}
+  .details h3{font-size:14px}
+  .price{font-size:17px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <img class="brand-logo" src="https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/logo_lalos_original.jpg" alt="Logo original de Lalo's Kebbab Palace" onerror="this.style.display='none'">
+  <img class="brand-logo"
+    src="https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/01_logo_lalos.jpg"
+    alt="Logo Lalo's Kebbab Palace"
+    onerror="this.style.display='none'">
+
   <div class="logo-text">LALO'S<br>KEBBAB PALACE</div>
   <p>¡Prueba el auténtico sabor de la casa!</p>
   <div class="info">LA PALMITA · CRA. 7 #14-76</div>
-  <div class="info">WhatsApp: <a href="https://wa.me/573214218419">321 421 8419</a></div>
+  <div class="info">
+    WhatsApp:
+    <a href="https://wa.me/573214218419">321 421 8419</a>
+  </div>
 </header>
 
 <nav>
@@ -66,170 +228,505 @@ footer{text-align:center;color:#a99b8b;padding:30px 15px;font-size:12px}
 </nav>
 
 <main>
+
 <div id="menu"></div>
 
 <section class="summary" id="pedido">
+
   <h2>Mi pedido</h2>
+
   <label>¿Cómo deseas recibirlo?</label>
-  <label class="choice"><input type="radio" name="mode" value="domicilio" checked> Domicilio – Recibir en mi dirección</label>
-  <label class="choice"><input type="radio" name="mode" value="llevar"> Para llevar – Recoger en el restaurante</label>
-  <label class="choice"><input type="radio" name="mode" value="local"> Consumir en el local</label>
-  <div class="notice">Los valores adicionales se aplican tanto para «Domicilio» como para «Para llevar». No aplican para «Consumir en el local».</div>
+
+  <label class="choice">
+    <input type="radio" name="mode" value="domicilio" checked>
+    Domicilio – Recibir en mi dirección
+  </label>
+
+  <label class="choice">
+    <input type="radio" name="mode" value="llevar">
+    Para llevar – Recoger en el restaurante
+  </label>
+
+  <label class="choice">
+    <input type="radio" name="mode" value="local">
+    Consumir en el local
+  </label>
+
+  <div class="notice">
+    Los adicionales de las cartillas se cobran tanto para domicilio
+    como para llevar. No aplican al consumir en el local.
+  </div>
 
   <div id="cart"></div>
 
-  <label for="customer">Nombre del cliente</label>
-  <input id="customer" autocomplete="name" placeholder="Tu nombre">
+  <label for="customer">Nombre del cliente *</label>
+  <input id="customer"
+    autocomplete="name"
+    placeholder="Tu nombre"
+    required>
 
-  <label for="customerPhone">Número de teléfono del cliente que recibe</label>
-  <input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 3001234567">
+  <label for="customerPhone">Número de teléfono del cliente *</label>
+  <input id="customerPhone"
+    type="tel"
+    inputmode="numeric"
+    autocomplete="tel"
+    placeholder="Ej. 3001234567"
+    maxlength="15"
+    required>
 
   <div id="addressbox">
-    <label for="address">Dirección del domicilio</label>
-    <input id="address" autocomplete="street-address" placeholder="Barrio, calle, número y referencias">
+    <label for="address">Dirección del domicilio *</label>
+    <input id="address"
+      autocomplete="street-address"
+      placeholder="Barrio, calle, número y referencias">
   </div>
 
   <label for="notes">Observaciones del pedido</label>
-  <textarea id="notes" placeholder="Indicaciones adicionales..."></textarea>
+  <textarea id="notes"
+    placeholder="Indicaciones adicionales..."></textarea>
 
   <label>¿A dónde enviamos tu pedido?</label>
-  <label class="choice"><input type="radio" name="destination" value="local" checked> WhatsApp de Lalo's Kebbab Palace</label>
-  <label class="choice"><input type="radio" name="destination" value="central"> Central TELO TENGO – Domicilios</label>
 
-  <button class="send" id="send" type="button" onclick="sendOrder()" disabled>ENVIAR MI PEDIDO POR WHATSAPP</button>
-  <div class="notice">El pedido se enviará por WhatsApp para que el restaurante o Central confirme la recepción, disponibilidad y costo del domicilio.</div>
+  <label class="choice">
+    <input type="radio" name="destination" value="local" checked>
+    WhatsApp de Lalo's Kebbab Palace
+  </label>
+
+  <label class="choice">
+    <input type="radio" name="destination" value="central">
+    Central TELO TENGO – Domicilios
+  </label>
+
+  <button class="send" id="send" type="button"
+    onclick="sendOrder()" disabled>
+    ENVIAR MI PEDIDO POR WHATSAPP
+  </button>
+
+  <div class="notice">
+    El pedido se enviará por WhatsApp para confirmar su recepción,
+    disponibilidad y costo del domicilio.
+  </div>
+
 </section>
 </main>
 
-<footer>LALO'S KEBBAB PALACE<br>Menú digital · Colombia</footer>
+<footer>
+  LALO'S KEBBAB PALACE<br>
+  Menú digital · Colombia
+</footer>
 
 <script>
+
+/* FOTOGRAFÍAS DEL MENÚ */
+
+const BASE =
+"https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/";
+
 const IMG = {
-  shawarma: "https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/shawarma_foto_original.jpg",
-  wrap: "https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/shawarma_envuelto_original.jpg",
-  falafel: "https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/falafel_original.jpg",
-  picada: "https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/picada_original.jpg"
+  logo: BASE + "01_logo_lalos.jpg",
+  shawarma: BASE + "02_shawarma_wrap.jpg",
+  picada: BASE + "03_picada_personal.jpg",
+  burger1: BASE + "04_hamburguesa_hayeti_1.jpg",
+  falafel: BASE + "05_falafel.jpg",
+  picada2: BASE + "06_picada_para_compartir.jpg",
+  pizza: BASE + "07_pizza_turca.jpg",
+  burger2: BASE + "08_hamburguesa_hayeti_2.jpg",
+  lalo: BASE + "09_shawarma_lalo.jpg",
+  falafel2: BASE + "10_falafel_plato.jpg"
 };
 
+/* PRODUCTOS */
+
 const products = [
-  {cat:"Shawarmas",id:"s1",name:"Shawarma Falafel",price:15000,desc:"6 croquetas árabes + vegetales frescos",img:IMG.falafel},
-  {cat:"Shawarmas",id:"s2",name:"Shawarma Libanés",price:17000,desc:"Pollo, carne, vegetales frescos + salsas árabes",img:IMG.shawarma},
-  {cat:"Shawarmas",id:"s3",name:"Shawarma Libanés + Tocineta",price:18000,desc:"Pollo, carne, tocineta, vegetales frescos + salsas árabes",img:IMG.wrap},
-  {cat:"Shawarmas",id:"s4",name:"Shawarma Sólo Pollo",price:20000,desc:"Pollo, tocineta, vegetales frescos + salsas árabes",img:IMG.shawarma},
-  {cat:"Shawarmas",id:"s5",name:"Shawarma Sólo Carne",price:20000,desc:"Carne, tocineta, vegetales frescos + salsas árabes",img:IMG.wrap},
-  {cat:"Shawarmas",id:"s6",name:"Shawarma Mixto + Papas",price:20000,img:IMG.shawarma},
-  {cat:"Shawarmas",id:"s7",name:"Shawarma Súper Libanés",price:24000,desc:"4 croquetas árabes, papas a la francesa, carne, pollo, tocineta + salsas árabes",img:IMG.wrap},
-  {cat:"Shawarmas",id:"s8",name:"Shawarma Lalo 2 Personas",price:40000,desc:"Recomendado para dos personas, acompañado con papas a la francesa + chorizo",img:IMG.wrap},
-  {cat:"Hamburguesas y pizza",id:"h1",name:"Hamburguesa (Hayeti)",price:21000,desc:"Pollo, carne, tocineta, queso mozzarella, huevo, vegetales frescos + salsas árabes",emoji:"🍔"},
-  {cat:"Hamburguesas y pizza",id:"h2",name:"(Lahmacun) Pizza turca",price:18000,take:20000,desc:"Salsa napolitana, carne, pollo, queso mozzarella, tocineta, vegetales frescos",emoji:"🍕"},
-  {cat:"Picadas",id:"p1",name:"Picada Personal",price:20000,take:21000,desc:"Pollo, carne, falafel, papas a la francesa, chorizo, vegetales frescos + salsas árabes",img:IMG.picada},
-  {cat:"Picadas",id:"p2",name:"Picada para 2 personas",price:35000,take:36000,desc:"Pollo, carne, falafel, papas a la francesa, chorizo, vegetales frescos + salsas árabes",img:IMG.picada},
-  {cat:"Adicionales",id:"a1",name:"Falafel",price:8000,desc:"",img:IMG.falafel},
-  {cat:"Adicionales",id:"a2",name:"Kibbe",price:8000,emoji:"🍽️"},
-  {cat:"Adicionales",id:"a3",name:"Papas a la Francesa",price:7000,emoji:"🍟"},
-  {cat:"Adicionales",id:"a4",name:"Combo Infantil",price:8000,desc:"Carne + pollo + papas a la francesa",emoji:"🍟"},
-  {cat:"Adicionales",id:"a5",name:"Servicio Personal",price:16000,emoji:"🍽️"},
-  {cat:"Adicionales",id:"a6",name:"Servicio de Chorizo + Vegetales y Salsas",price:6000,emoji:"🌭"},
-  {cat:"Bebidas",id:"b1",name:"Jugos Naturales",price:8000,emoji:"🥤"},
-  {cat:"Bebidas",id:"b2",name:"Jugos en Leche",price:10000,emoji:"🥛"},
-  {cat:"Bebidas",id:"b3",name:"Limonada Árabe",price:7000,emoji:"🍋"}
+
+  {cat:"Shawarmas",id:"s1",
+   name:"Shawarma Falafel",price:15000,
+   desc:"6 croquetas árabes + vegetales frescos",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s2",
+   name:"Shawarma Libanés",price:17000,
+   desc:"Pollo, carne, vegetales frescos + salsas árabes",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s3",
+   name:"Shawarma Libanés + Tocineta",price:18000,
+   desc:"Pollo, carne, tocineta, vegetales frescos + salsas árabes",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s4",
+   name:"Shawarma Sólo Pollo",price:20000,
+   desc:"Pollo, tocineta, vegetales frescos + salsas árabes",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s5",
+   name:"Shawarma Sólo Carne",price:20000,
+   desc:"Carne, tocineta, vegetales frescos + salsas árabes",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s6",
+   name:"Shawarma Mixto + Papas",price:20000,
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s7",
+   name:"Shawarma Súper Libanés",price:24000,
+   desc:"4 croquetas árabes, papas a la francesa, carne, pollo, tocineta + salsas árabes",
+   img:IMG.shawarma},
+
+  {cat:"Shawarmas",id:"s8",
+   name:"Shawarma Lalo 2 Personas",price:40000,
+   desc:"Recomendado para dos personas, acompañado con papas a la francesa + chorizo",
+   img:IMG.lalo},
+
+  {cat:"Hamburguesas y pizza",id:"h1",
+   name:"Hamburguesa (Hayeti)",price:21000,
+   desc:"Pollo, carne, tocineta, queso mozzarella, huevo, vegetales frescos + salsas árabes",
+   img:IMG.burger1},
+
+  {cat:"Hamburguesas y pizza",id:"h2",
+   name:"(Lahmacun) Pizza turca",price:18000,take:20000,
+   desc:"Salsa napolitana, carne, pollo, queso mozzarella, tocineta, vegetales frescos",
+   img:IMG.pizza},
+
+  {cat:"Picadas",id:"p1",
+   name:"Picada Personal",price:20000,take:21000,
+   desc:"Pollo, carne, falafel, papas a la francesa, chorizo, vegetales frescos + salsas árabes",
+   img:IMG.picada},
+
+  {cat:"Picadas",id:"p2",
+   name:"Picada para 2 personas",price:35000,take:36000,
+   desc:"Pollo, carne, falafel, papas a la francesa, chorizo, vegetales frescos + salsas árabes",
+   img:IMG.picada2},
+
+  {cat:"Adicionales",id:"a1",
+   name:"Falafel",price:8000,
+   img:IMG.falafel2},
+
+  {cat:"Adicionales",id:"a2",
+   name:"Kibbe",price:8000,
+   img:IMG.falafel},
+
+  {cat:"Adicionales",id:"a3",
+   name:"Papas a la Francesa",price:7000,
+   emoji:"🍟"},
+
+  {cat:"Adicionales",id:"a4",
+   name:"Combo Infantil",price:8000,
+   desc:"Carne + pollo + papas a la francesa",
+   emoji:"🍟"},
+
+  {cat:"Adicionales",id:"a5",
+   name:"Servicio Personal",price:16000,
+   emoji:"🍽️"},
+
+  {cat:"Adicionales",id:"a6",
+   name:"Servicio de Chorizo + Vegetales y Salsas",price:6000,
+   emoji:"🌭"},
+
+  {cat:"Bebidas",id:"b1",
+   name:"Jugos Naturales",price:8000,
+   emoji:"🥤"},
+
+  {cat:"Bebidas",id:"b2",
+   name:"Jugos en Leche",price:10000,
+   emoji:"🥛"},
+
+  {cat:"Bebidas",id:"b3",
+   name:"Limonada Árabe",price:7000,
+   emoji:"🍋"}
 ];
 
 const quantities = {};
-const money = n => "$" + n.toLocaleString("es-CO");
-const mode = () => document.querySelector('input[name="mode"]:checked').value;
 
-// Domicilio y para llevar aplican el precio adicional; consumir en el local no.
+const money = n =>
+  "$" + n.toLocaleString("es-CO");
+
+const mode = () =>
+  document.querySelector('input[name="mode"]:checked').value;
+
+/* PRECIOS:
+   DOMICILIO Y PARA LLEVAR: precio adicional.
+   CONSUMIR EN EL LOCAL: precio base.
+*/
+
 function priceFor(p){
-  return mode()!=="local" && p.take ? p.take : p.price;
+  return mode() !== "local" && p.take
+    ? p.take
+    : p.price;
 }
+
 function imageMarkup(p){
-  if(p.img) return `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.textContent='${p.emoji||"🍽️"}'">`;
+  if(p.img){
+    return `<img
+      src="${p.img}"
+      alt="${p.name}"
+      loading="lazy"
+      onerror="this.parentElement.textContent='${p.emoji || "🍽️"}'">`;
+  }
   return p.emoji || "🍽️";
 }
+
+/* MOSTRAR MENÚ */
+
 function renderMenu(){
+
   const cats = [...new Set(products.map(p=>p.cat))];
-  document.getElementById("menu").innerHTML = cats.map(cat=>{
-    const id = cat==="Shawarmas"?"shawarmas":
-      cat==="Hamburguesas y pizza"?"hamburguesas":
-      cat==="Picadas"?"picadas":
-      cat==="Adicionales"?"adicionales":"bebidas";
-    return `<section id="${id}"><h2>${cat}</h2>${
-      products.filter(p=>p.cat===cat).map(p=>`
-        <article class="product">
-          <div class="foodpic">${imageMarkup(p)}</div>
-          <div class="details">
-            <h3>${p.name}</h3>
-            <div class="desc">${p.desc||""}</div>
-            <div class="price">${money(priceFor(p))}</div>
-            ${mode()!=="local"&&p.take?`<div class="extra">Precio base: ${money(p.price)} · Adicional: +${money(p.take-p.price)}</div>`:""}
-          </div>
-          <div class="controls">
-            <button type="button" aria-label="Quitar ${p.name}" onclick="change('${p.id}',-1)">−</button>
-            <span class="qty" id="q-${p.id}">${quantities[p.id]||0}</span>
-            <button type="button" aria-label="Agregar ${p.name}" onclick="change('${p.id}',1)">+</button>
-          </div>
-        </article>`).join("")
-    }</section>`;
+
+  document.getElementById("menu").innerHTML =
+  cats.map(cat=>{
+
+    const id =
+      cat==="Shawarmas" ? "shawarmas" :
+      cat==="Hamburguesas y pizza" ? "hamburguesas" :
+      cat==="Picadas" ? "picadas" :
+      cat==="Adicionales" ? "adicionales" :
+      "bebidas";
+
+    return `
+      <section id="${id}">
+        <h2>${cat}</h2>
+
+        ${
+          products.filter(p=>p.cat===cat).map(p=>`
+
+            <article class="product">
+
+              <div class="foodpic">
+                ${imageMarkup(p)}
+              </div>
+
+              <div class="details">
+                <h3>${p.name}</h3>
+
+                <div class="desc">${p.desc || ""}</div>
+
+                <div class="price">
+                  ${money(priceFor(p))}
+                </div>
+
+                ${
+                  mode()!=="local" && p.take
+                  ? `<div class="extra">
+                      Precio base: ${money(p.price)}
+                      · Adicional: +${money(p.take-p.price)}
+                    </div>`
+                  : ""
+                }
+
+              </div>
+
+              <div class="controls">
+                <button type="button"
+                  onclick="change('${p.id}',-1)">−</button>
+
+                <span class="qty">${quantities[p.id]||0}</span>
+
+                <button type="button"
+                  onclick="change('${p.id}',1)">+</button>
+              </div>
+
+            </article>
+
+          `).join("")
+        }
+
+      </section>
+    `;
   }).join("");
+
   renderCart();
 }
+
+/* CANTIDADES */
+
 function change(id,delta){
-  quantities[id] = Math.max(0,(quantities[id]||0)+delta);
+  quantities[id] =
+    Math.max(0,(quantities[id]||0)+delta);
+
   renderMenu();
 }
+
+/* RESUMEN DEL PEDIDO */
+
 function renderCart(){
-  const selected = products.filter(p=>(quantities[p.id]||0)>0);
-  const count = selected.reduce((s,p)=>s+quantities[p.id],0);
-  const total = selected.reduce((s,p)=>s+priceFor(p)*quantities[p.id],0);
+
+  const selected =
+    products.filter(p=>(quantities[p.id]||0)>0);
+
+  const count =
+    selected.reduce((s,p)=>s+quantities[p.id],0);
+
+  const total =
+    selected.reduce(
+      (s,p)=>s+priceFor(p)*quantities[p.id],0
+    );
+
   document.getElementById("cart").innerHTML = `
-    ${selected.length?selected.map(p=>`
-      <div class="line"><span>${p.name} × ${quantities[p.id]}</span><strong>${money(priceFor(p)*quantities[p.id])}</strong></div>
-    `).join(""):'<p style="color:#c9bdb4">Todavía no has agregado productos.</p>'}
-    <div class="line"><span>Artículos</span><strong>${count}</strong></div>
-    <div class="line"><strong>TOTAL</strong><span class="total">${money(total)}</span></div>`;
+
+    ${
+      selected.length
+      ? selected.map(p=>`
+
+        <div class="line">
+          <span>
+            ${p.name} × ${quantities[p.id]}
+            ${
+              mode()!=="local" && p.take
+              ? `<div class="extra">
+                  Incluye adicional de
+                  ${money(p.take-p.price)} por unidad
+                </div>`
+              : ""
+            }
+          </span>
+
+          <strong>
+            ${money(priceFor(p)*quantities[p.id])}
+          </strong>
+        </div>
+
+      `).join("")
+      : '<p style="color:#c9bdb4">Todavía no has agregado productos.</p>'
+    }
+
+    <div class="line">
+      <span>Artículos</span>
+      <strong>${count}</strong>
+    </div>
+
+    <div class="line">
+      <strong>TOTAL</strong>
+      <span class="total">${money(total)}</span>
+    </div>
+  `;
+
   document.getElementById("send").disabled = count===0;
 }
+
+/* CAMBIO DE MODALIDAD */
+
 function updateMode(){
-  document.getElementById("addressbox").style.display = mode()==="domicilio"?"block":"none";
+
+  document.getElementById("addressbox").style.display =
+    mode()==="domicilio" ? "block" : "none";
+
   renderMenu();
 }
-document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",updateMode));
+
+document.querySelectorAll('input[name="mode"]')
+.forEach(el=>{
+  el.addEventListener("change",updateMode);
+});
+
+/* ENVIAR PEDIDO POR WHATSAPP */
 
 function sendOrder(){
-  const selected = products.filter(p=>(quantities[p.id]||0)>0);
-  if(!selected.length){alert("Agrega al menos un producto.");return;}
-  const customer = document.getElementById("customer").value.trim();
-  const customerPhone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const notes = document.getElementById("notes").value.trim();
-  if(!customer){alert("Escribe el nombre del cliente.");return;}
-  if(!customerPhone || customerPhone.replace(/\D/g,"").length<7){alert("Escribe un número de teléfono válido del cliente que recibe.");return;}
-  if(mode()==="domicilio"&&!address){alert("Escribe la dirección de entrega.");return;}
 
-  const destination = document.querySelector('input[name="destination"]:checked').value;
-  const phone = destination==="central"?"573026818006":"573214218419";
+  const selected =
+    products.filter(p=>(quantities[p.id]||0)>0);
+
+  if(!selected.length){
+    alert("Agrega al menos un producto.");
+    return;
+  }
+
+  const customer =
+    document.getElementById("customer").value.trim();
+
+  const customerPhone =
+    document.getElementById("customerPhone").value.trim();
+
+  const phoneDigits =
+    customerPhone.replace(/\D/g,"");
+
+  const address =
+    document.getElementById("address").value.trim();
+
+  const notes =
+    document.getElementById("notes").value.trim();
+
+  if(!customer){
+    alert("Escribe el nombre del cliente.");
+    document.getElementById("customer").focus();
+    return;
+  }
+
+  if(!customerPhone || phoneDigits.length<7 || phoneDigits.length>13){
+    alert("Debes escribir un número de teléfono válido.");
+    document.getElementById("customerPhone").focus();
+    return;
+  }
+
+  if(mode()==="domicilio" && !address){
+    alert("Escribe la dirección donde se entregará el pedido.");
+    document.getElementById("address").focus();
+    return;
+  }
+
+  const destination =
+    document.querySelector('input[name="destination"]:checked').value;
+
+  const phone =
+    destination==="central"
+    ? "573026818006"
+    : "573214218419";
+
   let total = 0;
+
   const lines = selected.map(p=>{
+
     const unit = priceFor(p);
     const subtotal = unit*quantities[p.id];
+
     total += subtotal;
-    const surcharge = mode()!=="local"&&p.take ? ` (incluye adicional de ${money(p.take-p.price)} por unidad)` : "";
+
+    const surcharge =
+      mode()!=="local" && p.take
+      ? ` (adicional ${money(p.take-p.price)} por unidad)`
+      : "";
+
     return `• ${p.name} x ${quantities[p.id]} = ${money(subtotal)}${surcharge}`;
+
   });
-  const labels = {domicilio:"DOMICILIO – RECIBIR EN DIRECCIÓN",llevar:"PARA LLEVAR – RECOGER EN RESTAURANTE",local:"CONSUMIR EN EL LOCAL"};
-  let msg = `*PEDIDO - LALO'S KEBBAB PALACE*\n`;
-  msg += `Cliente: ${customer}\nTeléfono de quien recibe: ${customerPhone}\n`;
+
+  const labels = {
+    domicilio:"DOMICILIO – RECIBIR EN DIRECCIÓN",
+    llevar:"PARA LLEVAR – RECOGER EN RESTAURANTE",
+    local:"CONSUMIR EN EL LOCAL"
+  };
+
+  let msg =
+    `*PEDIDO - LALO'S KEBBAB PALACE*\n`;
+
+  msg += `Cliente: ${customer}\n`;
+  msg += `Teléfono del cliente: ${customerPhone}\n`;
   msg += `Modalidad: ${labels[mode()]}\n`;
-  if(mode()==="domicilio") msg += `Dirección: ${address}\n`;
+
+  if(mode()==="domicilio"){
+    msg += `Dirección: ${address}\n`;
+  }
+
   msg += `\n*PRODUCTOS*\n${lines.join("\n")}`;
+
   msg += `\n\n*TOTAL PRODUCTOS: ${money(total)}*`;
-  msg += `\nObservaciones: ${notes||"Ninguna"}`;
-  msg += `\n\nDestino seleccionado: ${destination==="central"?"Central TELO TENGO":"Lalo's Kebbab Palace"}`;
-  window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+  msg += `\nObservaciones: ${notes || "Ninguna"}`;
+
+  msg += `\n\nDestino seleccionado: ${
+    destination==="central"
+    ? "Central TELO TENGO"
+    : "Lalo's Kebbab Palace"
+  }`;
+
+  window.location.href =
+    `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
+
+/* INICIAR */
+
 renderMenu();
 updateMode();
+
 </script>
 </body>
 </html>
