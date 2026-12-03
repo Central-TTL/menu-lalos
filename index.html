@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#160909">
 <meta name="description" content="Menú digital de Lalo's Kebbab Palace">
-<title>Lalo's Kebbab Palace</title>
+<title>LALO'S KEBBAB PALACE</title>
 
 <style>
 :root{
@@ -100,7 +101,8 @@ h2{
 .foodpic img{
   width:100%;
   height:100%;
-  object-fit:cover
+  object-fit:cover;
+  display:block
 }
 .details{flex:1;min-width:0}
 .details h3{font-size:16px;margin:0 0 6px}
@@ -146,7 +148,7 @@ h2{
 }
 .total{font-size:24px;color:var(--gold);font-weight:bold}
 label{display:block;margin:15px 0 7px;font-size:14px}
-input,textarea,select{
+input,textarea{
   width:100%;
   padding:13px;
   border-radius:9px;
@@ -161,12 +163,17 @@ textarea{min-height:75px;resize:vertical}
   gap:9px;
   align-items:center;
   background:#261818;
+  border:1px solid #493333;
   padding:12px;
   border-radius:9px;
   margin:8px 0;
   font-size:14px
 }
-.choice input{width:auto;accent-color:var(--gold)}
+.choice input{
+  width:auto;
+  accent-color:var(--gold);
+  flex-shrink:0
+}
 .send{
   width:100%;
   padding:16px;
@@ -228,86 +235,76 @@ footer{
 </nav>
 
 <main>
+  <div id="menu"></div>
 
-<div id="menu"></div>
+  <section class="summary" id="pedido">
+    <h2>Mi pedido</h2>
 
-<section class="summary" id="pedido">
+    <label>¿Cómo deseas recibirlo?</label>
 
-  <h2>Mi pedido</h2>
+    <label class="choice">
+      <input type="radio" name="mode" value="domicilio" checked>
+      Domicilio – Recibir en mi dirección
+    </label>
 
-  <label>¿Cómo deseas recibirlo?</label>
+    <label class="choice">
+      <input type="radio" name="mode" value="llevar">
+      Para llevar – Recoger en el restaurante
+    </label>
 
-  <label class="choice">
-    <input type="radio" name="mode" value="domicilio" checked>
-    Domicilio – Recibir en mi dirección
-  </label>
+    <label class="choice">
+      <input type="radio" name="mode" value="local">
+      Consumir en el local
+    </label>
 
-  <label class="choice">
-    <input type="radio" name="mode" value="llevar">
-    Para llevar – Recoger en el restaurante
-  </label>
+    <div class="notice">
+      Los adicionales de las cartillas se cobran tanto para domicilio
+      como para llevar. No aplican al consumir en el local.
+    </div>
 
-  <label class="choice">
-    <input type="radio" name="mode" value="local">
-    Consumir en el local
-  </label>
+    <div id="cart"></div>
 
-  <div class="notice">
-    Los adicionales de las cartillas se cobran tanto para domicilio
-    como para llevar. No aplican al consumir en el local.
-  </div>
+    <label for="customer">Nombre del cliente *</label>
+    <input id="customer" autocomplete="name"
+      placeholder="Tu nombre" required>
 
-  <div id="cart"></div>
+    <label for="customerPhone">Número de teléfono del cliente *</label>
+    <input id="customerPhone" type="tel"
+      inputmode="tel" autocomplete="tel"
+      placeholder="Ej. 3001234567" maxlength="15" required>
 
-  <label for="customer">Nombre del cliente *</label>
-  <input id="customer"
-    autocomplete="name"
-    placeholder="Tu nombre"
-    required>
+    <div id="addressbox">
+      <label for="address">Dirección del domicilio *</label>
+      <input id="address" autocomplete="street-address"
+        placeholder="Barrio, calle, número y referencias">
+    </div>
 
-  <label for="customerPhone">Número de teléfono del cliente *</label>
-  <input id="customerPhone"
-    type="tel"
-    inputmode="numeric"
-    autocomplete="tel"
-    placeholder="Ej. 3001234567"
-    maxlength="15"
-    required>
+    <label for="notes">Observaciones del pedido</label>
+    <textarea id="notes"
+      placeholder="Indicaciones adicionales..."></textarea>
 
-  <div id="addressbox">
-    <label for="address">Dirección del domicilio *</label>
-    <input id="address"
-      autocomplete="street-address"
-      placeholder="Barrio, calle, número y referencias">
-  </div>
+    <label>¿A dónde enviamos tu pedido?</label>
 
-  <label for="notes">Observaciones del pedido</label>
-  <textarea id="notes"
-    placeholder="Indicaciones adicionales..."></textarea>
+    <label class="choice">
+      <input type="radio" name="destination" value="local" checked>
+      WhatsApp de Lalo's Kebbab Palace
+    </label>
 
-  <label>¿A dónde enviamos tu pedido?</label>
+    <label class="choice">
+      <input type="radio" name="destination" value="central">
+      Central TELO TENGO – Domicilios
+    </label>
 
-  <label class="choice">
-    <input type="radio" name="destination" value="local" checked>
-    WhatsApp de Lalo's Kebbab Palace
-  </label>
+    <button class="send" id="send" type="button"
+      onclick="sendOrder()" disabled>
+      ENVIAR MI PEDIDO POR WHATSAPP
+    </button>
 
-  <label class="choice">
-    <input type="radio" name="destination" value="central">
-    Central TELO TENGO – Domicilios
-  </label>
-
-  <button class="send" id="send" type="button"
-    onclick="sendOrder()" disabled>
-    ENVIAR MI PEDIDO POR WHATSAPP
-  </button>
-
-  <div class="notice">
-    El pedido se enviará por WhatsApp para confirmar su recepción,
-    disponibilidad y costo del domicilio.
-  </div>
-
-</section>
+    <div class="notice">
+      El pedido se enviará por WhatsApp para confirmar su recepción,
+      disponibilidad y costo del domicilio.
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -316,8 +313,7 @@ footer{
 </footer>
 
 <script>
-
-/* FOTOGRAFÍAS DEL MENÚ */
+/* RUTAS DE LAS FOTOGRAFÍAS EN GITHUB */
 
 const BASE =
 "https://raw.githubusercontent.com/Central-TTL/menu-lalos/main/";
@@ -444,10 +440,7 @@ const money = n =>
 const mode = () =>
   document.querySelector('input[name="mode"]:checked').value;
 
-/* PRECIOS:
-   DOMICILIO Y PARA LLEVAR: precio adicional.
-   CONSUMIR EN EL LOCAL: precio base.
-*/
+/* PRECIOS */
 
 function priceFor(p){
   return mode() !== "local" && p.take
@@ -455,13 +448,15 @@ function priceFor(p){
     : p.price;
 }
 
+/* IMÁGENES */
+
 function imageMarkup(p){
   if(p.img){
     return `<img
       src="${p.img}"
       alt="${p.name}"
       loading="lazy"
-      onerror="this.parentElement.textContent='${p.emoji || "🍽️"}'">`;
+      onerror="this.style.display='none';this.parentElement.textContent='${p.emoji || "🍽️"}'">`;
   }
   return p.emoji || "🍽️";
 }
@@ -485,19 +480,15 @@ function renderMenu(){
     return `
       <section id="${id}">
         <h2>${cat}</h2>
-
         ${
           products.filter(p=>p.cat===cat).map(p=>`
-
             <article class="product">
-
               <div class="foodpic">
                 ${imageMarkup(p)}
               </div>
 
               <div class="details">
                 <h3>${p.name}</h3>
-
                 <div class="desc">${p.desc || ""}</div>
 
                 <div class="price">
@@ -512,7 +503,6 @@ function renderMenu(){
                     </div>`
                   : ""
                 }
-
               </div>
 
               <div class="controls">
@@ -524,12 +514,9 @@ function renderMenu(){
                 <button type="button"
                   onclick="change('${p.id}',1)">+</button>
               </div>
-
             </article>
-
           `).join("")
         }
-
       </section>
     `;
   }).join("");
@@ -562,11 +549,9 @@ function renderCart(){
     );
 
   document.getElementById("cart").innerHTML = `
-
     ${
       selected.length
       ? selected.map(p=>`
-
         <div class="line">
           <span>
             ${p.name} × ${quantities[p.id]}
@@ -579,12 +564,10 @@ function renderCart(){
               : ""
             }
           </span>
-
           <strong>
             ${money(priceFor(p)*quantities[p.id])}
           </strong>
         </div>
-
       `).join("")
       : '<p style="color:#c9bdb4">Todavía no has agregado productos.</p>'
     }
@@ -607,8 +590,12 @@ function renderCart(){
 
 function updateMode(){
 
+  const isDelivery = mode()==="domicilio";
+
   document.getElementById("addressbox").style.display =
-    mode()==="domicilio" ? "block" : "none";
+    isDelivery ? "block" : "none";
+
+  document.getElementById("address").required = isDelivery;
 
   renderMenu();
 }
@@ -618,7 +605,7 @@ document.querySelectorAll('input[name="mode"]')
   el.addEventListener("change",updateMode);
 });
 
-/* ENVIAR PEDIDO POR WHATSAPP */
+/* ENVÍO POR WHATSAPP */
 
 function sendOrder(){
 
@@ -651,7 +638,7 @@ function sendOrder(){
     return;
   }
 
-  if(!customerPhone || phoneDigits.length<7 || phoneDigits.length>13){
+  if(phoneDigits.length<7 || phoneDigits.length>13){
     alert("Debes escribir un número de teléfono válido.");
     document.getElementById("customerPhone").focus();
     return;
@@ -707,9 +694,7 @@ function sendOrder(){
   }
 
   msg += `\n*PRODUCTOS*\n${lines.join("\n")}`;
-
   msg += `\n\n*TOTAL PRODUCTOS: ${money(total)}*`;
-
   msg += `\nObservaciones: ${notes || "Ninguna"}`;
 
   msg += `\n\nDestino seleccionado: ${
